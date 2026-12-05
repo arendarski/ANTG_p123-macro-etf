@@ -1,0 +1,89 @@
+[
+  {
+    "indicator": "Yield10Y",
+    "description": "10-Year Long-Term Government Bond Yield (%)",
+    "frequency": "M",
+    "agency": "OECD.SDD.STES",
+    "dataflow": "DSD_STES@DF_FINMARK",
+    "filter_template": "{COUNTRIES}.M.IRLT.PA._Z._Z._Z._Z.N",
+    "pub_lag_days": 2,
+    "grading": 1,
+    "measure_code": "IRLT"
+  },
+  {
+    "indicator": "Yield3M",
+    "description": "3-Month Short-Term Interbank / Money Market Rate (%)",
+    "frequency": "M",
+    "agency": "OECD.SDD.STES",
+    "dataflow": "DSD_STES@DF_FINMARK",
+    "filter_template": "{COUNTRIES}.M.IRSTCI.PA._Z._Z._Z._Z.N",
+    "pub_lag_days": 2,
+    "grading": 1,
+    "measure_code": "IRSTCI"
+  },
+  {
+    "indicator": "CPI_YoY",
+    "description": "CPI Fallback Pre-Migration (CHL <=2023, JPN <=2022-04, MEX <=2026-01)",
+    "frequency": "M",
+    "agency": "OECD.SDD.TPS",
+    "dataflow": "DSD_PRICES@DF_PRICES_ALL",
+    "filter_template": "{COUNTRIES}.M.N.CPI.PA._T.N.GY",
+    "countries_override": ["CHL", "JPN", "MEX"],
+    "end_period_override": "2026-01",
+    "pub_lag_days": 25,
+    "grading": 2,
+    "measure_code": "CPI"
+  },
+  {
+    "indicator": "CPI_YoY",
+    "description": "COICOP 2018 CPI Continuation 2026-01+ (Europe & TUR)",
+    "frequency": "M",
+    "agency": "OECD.SDD.TPS",
+    "dataflow": "DSD_PRICES_COICOP2018@DF_PRICES_C2018_ALL",
+    "filter_template": "{COUNTRIES}.M.N.CPI.PA._T.N.GY",
+    "countries_override": ["CHE", "DNK", "ESP", "FRA", "ITA", "NLD", "NOR", "POL", "SWE", "TUR"],
+    "start_period_override": "2026-01",
+    "pub_lag_days": 25,
+    "grading": 2,
+    "measure_code": "CPI_C2018_EUR"
+  },
+  {
+    "indicator": "CPI_YoY",
+    "description": "COICOP 2018 CPI Continuation 2026-02+ (MEX)",
+    "frequency": "M",
+    "agency": "OECD.SDD.TPS",
+    "dataflow": "DSD_PRICES_COICOP2018@DF_PRICES_C2018_ALL",
+    "filter_template": "{COUNTRIES}.M.N.CPI.PA._T.N.GY",
+    "countries_override": ["MEX"],
+    "start_period_override": "2026-02",
+    "pub_lag_days": 25,
+    "grading": 2,
+    "measure_code": "CPI_C2018_MEX"
+  },
+  {
+    "indicator": "CPI_YoY",
+    "description": "COICOP 2018 CPI Continuation 2024-01+ (CHL)",
+    "frequency": "M",
+    "agency": "OECD.SDD.TPS",
+    "dataflow": "DSD_PRICES_COICOP2018@DF_PRICES_C2018_ALL",
+    "filter_template": "{COUNTRIES}.M.N.CPI.PA._T.N.GY",
+    "countries_override": ["CHL"],
+    "start_period_override": "2024-01",
+    "pub_lag_days": 25,
+    "grading": 2,
+    "measure_code": "CPI_C2018_CHL"
+  },
+  {
+    "indicator": "CPI_YoY",
+    "description": "COICOP 2018 CPI Continuation 2022-05+ (JPN)",
+    "frequency": "M",
+    "agency": "OECD.SDD.TPS",
+    "dataflow": "DSD_PRICES_COICOP2018@DF_PRICES_C2018_ALL",
+    "filter_template": "{COUNTRIES}.M.N.CPI.PA._T.N.GY",
+    "countries_override": ["JPN"],
+    "start_period_override": "2022-05",
+    "pub_lag_days": 25,
+    "grading": 2,
+    "measure_code": "CPI_C2018_JPN"
+  }
+]
